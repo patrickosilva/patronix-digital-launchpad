@@ -3,15 +3,19 @@ import { motion } from "framer-motion";
 import { MessageCircle, Mail, Send } from "lucide-react";
 import { z } from "zod";
 import { toast } from "@/hooks/use-toast";
+import { reveal } from "@/lib/motion";
+import { EMAIL, WHATSAPP_DISPLAY, whatsappLink } from "@/lib/site";
 
-const WHATSAPP = "https://wa.me/5521920086201?text=" + encodeURIComponent("Olá! Gostaria de conversar com a Patronix.");
-const EMAIL = "cyberpatronix@gmail.com";
+const WHATSAPP = whatsappLink("Olá! Gostaria de conversar com a Patronix.");
 
 const schema = z.object({
   name: z.string().trim().min(2, "Informe seu nome").max(100),
   email: z.string().trim().email("E-mail inválido").max(255),
   message: z.string().trim().min(10, "Mensagem muito curta").max(1000),
 });
+
+const fieldClass =
+  "w-full rounded-lg border border-input bg-muted/50 px-4 py-3 text-[0.9375rem] text-foreground placeholder:text-muted-foreground/70 transition-colors focus:border-primary focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40";
 
 const CTASection = () => {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -26,111 +30,128 @@ const CTASection = () => {
     }
     setSending(true);
     const text = `Olá Patronix! Sou ${r.data.name} (${r.data.email}).\n\n${r.data.message}`;
-    window.open(`https://wa.me/5521920086201?text=${encodeURIComponent(text)}`, "_blank");
+    window.open(whatsappLink(text), "_blank");
     setTimeout(() => setSending(false), 600);
   };
 
   return (
-    <section id="contato" className="relative py-28 overflow-hidden">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-primary/10 rounded-full blur-[180px]" />
+    <section id="contato" className="relative overflow-hidden py-24 lg:py-28">
+      <div
+        aria-hidden="true"
+        className="absolute left-1/2 top-1/2 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/[0.07] blur-[160px]"
+      />
 
-      <div className="container mx-auto px-6 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center max-w-3xl mx-auto mb-14"
-        >
-          <p className="text-sm font-medium text-primary mb-3 tracking-wider uppercase">Contato</p>
-          <h2 className="font-display text-3xl sm:text-5xl font-bold mb-5 leading-tight">
-            Vamos transformar sua ideia em uma <span className="purple-text">solução digital segura e escalável</span>.
+      <div className="container relative z-10 mx-auto px-5 sm:px-6">
+        <motion.div {...reveal()} className="mx-auto mb-14 max-w-2xl text-center">
+          <p className="eyebrow">Contato</p>
+          <h2 className="section-title mb-5">
+            Conte o que a sua empresa <span className="purple-text">precisa</span>.
           </h2>
-          <p className="text-muted-foreground text-lg">
-            Resposta rápida. Atendimento direto com nossa equipe técnica.
+          <p className="section-lead">
+            Um sistema, um site, uma automação ou uma avaliação de segurança. Descreva a demanda e a conversa segue
+            diretamente com a nossa equipe técnica.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-5 gap-6 max-w-6xl mx-auto">
+        <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-5">
           <motion.form
             onSubmit={submit}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-3 premium-border rounded-2xl p-8 space-y-4"
+            noValidate
+            {...reveal()}
+            className="premium-border space-y-5 rounded-2xl p-6 sm:p-8 lg:col-span-3"
           >
             <div>
-              <label className="text-xs font-medium text-muted-foreground mb-2 block">Nome</label>
+              <label htmlFor="contato-nome" className="mb-2 block text-sm font-medium text-foreground/85">
+                Nome
+              </label>
               <input
+                id="contato-nome"
+                name="name"
                 type="text"
+                autoComplete="name"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 maxLength={100}
-                className="w-full px-4 py-3 rounded-lg bg-muted/50 border border-border focus:border-primary focus:outline-none transition-colors text-sm"
+                className={fieldClass}
                 placeholder="Seu nome completo"
               />
             </div>
             <div>
-              <label className="text-xs font-medium text-muted-foreground mb-2 block">E-mail</label>
+              <label htmlFor="contato-email" className="mb-2 block text-sm font-medium text-foreground/85">
+                E-mail
+              </label>
               <input
+                id="contato-email"
+                name="email"
                 type="email"
+                autoComplete="email"
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 maxLength={255}
-                className="w-full px-4 py-3 rounded-lg bg-muted/50 border border-border focus:border-primary focus:outline-none transition-colors text-sm"
+                className={fieldClass}
                 placeholder="voce@empresa.com"
               />
             </div>
             <div>
-              <label className="text-xs font-medium text-muted-foreground mb-2 block">Mensagem</label>
+              <label htmlFor="contato-mensagem" className="mb-2 block text-sm font-medium text-foreground/85">
+                Mensagem
+              </label>
               <textarea
+                id="contato-mensagem"
+                name="message"
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 maxLength={1000}
                 rows={5}
-                className="w-full px-4 py-3 rounded-lg bg-muted/50 border border-border focus:border-primary focus:outline-none transition-colors text-sm resize-none"
-                placeholder="Conte um pouco sobre o seu projeto..."
+                className={`${fieldClass} resize-none`}
+                placeholder="O que você precisa, para quando e qual o contexto do projeto."
               />
             </div>
             <button type="submit" disabled={sending} className="btn-primary w-full disabled:opacity-60">
-              {sending ? "Enviando..." : <>Enviar mensagem <Send size={16} /></>}
+              {sending ? (
+                "Abrindo o WhatsApp..."
+              ) : (
+                <>
+                  Enviar pelo WhatsApp <Send size={16} aria-hidden="true" />
+                </>
+              )}
             </button>
           </motion.form>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="lg:col-span-2 space-y-4"
-          >
-            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="glass-card-hover p-6 flex items-start gap-4 block">
-              <div className="w-11 h-11 rounded-xl bg-primary/15 flex items-center justify-center shrink-0">
-                <MessageCircle className="w-5 h-5 text-primary" />
+          <motion.div {...reveal(0.08)} className="space-y-4 lg:col-span-2">
+            <a
+              href={WHATSAPP}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass-card-hover flex items-start gap-4 p-6"
+            >
+              <div className="icon-tile h-11 w-11 rounded-xl">
+                <MessageCircle className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <p className="font-display font-semibold mb-1">WhatsApp</p>
-                <p className="text-sm text-muted-foreground mb-2">+55 21 92008-6201</p>
-                <span className="text-xs text-primary">Falar agora →</span>
+                <p className="mb-1 font-display font-semibold">WhatsApp</p>
+                <p className="mb-2 text-sm text-muted-foreground">{WHATSAPP_DISPLAY}</p>
+                <span className="text-sm font-medium text-primary-soft">Iniciar conversa →</span>
               </div>
             </a>
 
-            <a href={`mailto:${EMAIL}`} className="glass-card-hover p-6 flex items-start gap-4 block">
-              <div className="w-11 h-11 rounded-xl bg-primary/15 flex items-center justify-center shrink-0">
-                <Mail className="w-5 h-5 text-primary" />
+            <a href={`mailto:${EMAIL}`} className="glass-card-hover flex items-start gap-4 p-6">
+              <div className="icon-tile h-11 w-11 rounded-xl">
+                <Mail className="h-5 w-5" aria-hidden="true" />
               </div>
-              <div>
-                <p className="font-display font-semibold mb-1">E-mail</p>
-                <p className="text-sm text-muted-foreground mb-2 break-all">{EMAIL}</p>
-                <span className="text-xs text-primary">Enviar e-mail →</span>
+              <div className="min-w-0">
+                <p className="mb-1 font-display font-semibold">E-mail</p>
+                <p className="mb-2 break-all text-sm text-muted-foreground">{EMAIL}</p>
+                <span className="text-sm font-medium text-primary-soft">Enviar e-mail →</span>
               </div>
             </a>
 
             <div className="glass-card p-6">
-              <p className="text-xs font-medium text-primary mb-2 tracking-wider uppercase">Tempo de resposta</p>
-              <p className="font-display font-semibold mb-1">Respondemos em até 24h</p>
-              <p className="text-xs text-muted-foreground">Atendimento técnico, direto e personalizado.</p>
+              <p className="eyebrow !mb-2">Como funciona</p>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                Ao enviar o formulário, o WhatsApp abre com a sua mensagem já preenchida. Basta revisar e confirmar o
+                envio.
+              </p>
             </div>
           </motion.div>
         </div>

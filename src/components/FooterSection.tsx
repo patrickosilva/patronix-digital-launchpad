@@ -1,69 +1,80 @@
-import { Instagram, MessageCircle, Mail, Globe } from "lucide-react";
-import logo from "@/assets/patronix-logo.png";
+import { Instagram, MessageCircle, Mail, Globe, ArrowUpRight } from "lucide-react";
+import BrandLogo from "@/components/BrandLogo";
+import {
+  EMAIL,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+  NAV_LINKS,
+  PATRONIX_ONE_URL,
+  SITE_URL,
+  WHATSAPP_DISPLAY,
+  whatsappLink,
+} from "@/lib/site";
+
+const linkClass = "text-sm text-muted-foreground transition-colors hover:text-foreground";
+
+const contacts = [
+  { icon: MessageCircle, label: WHATSAPP_DISPLAY, href: whatsappLink(), external: true },
+  { icon: Mail, label: EMAIL, href: `mailto:${EMAIL}`, external: false },
+  { icon: Instagram, label: `@${INSTAGRAM_HANDLE}`, href: INSTAGRAM_URL, external: true },
+  { icon: Globe, label: "cyberpatronix.com", href: SITE_URL, external: true },
+];
 
 const FooterSection = () => (
-  <footer className="relative pt-20 pb-8 border-t border-border">
-    <div className="container mx-auto px-6">
-      <div className="grid md:grid-cols-4 gap-12 mb-12">
-        <div className="md:col-span-2">
-          <div className="flex items-center gap-3 mb-4">
-            <img src={logo} alt="Patronix" className="w-9 h-9 object-contain" />
-            <span className="font-display text-xl font-bold brand-text">PATRONIX</span>
-          </div>
-          <p className="text-sm text-muted-foreground leading-relaxed max-w-sm mb-4">
-            Desenvolvimento de Software • Cibersegurança • Automação
+  <footer className="relative border-t border-border pb-8 pt-16 lg:pt-20">
+    <div className="container mx-auto px-5 sm:px-6">
+      <div className="mb-12 grid gap-10 sm:grid-cols-2 md:grid-cols-4 md:gap-12">
+        <div className="sm:col-span-2">
+          <a href="#inicio" aria-label="Patronix — voltar ao início" className="mb-5 inline-flex rounded-md">
+            <BrandLogo />
+          </a>
+          <p className="mb-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
+            Desenvolvimento de software, sites, aplicações web, automação de processos e cibersegurança para
+            empresas.
           </p>
-          <p className="text-xs text-muted-foreground max-w-sm leading-relaxed mb-4">
-            Empresa de tecnologia especializada em soluções digitais seguras, escaláveis e inteligentes.
-          </p>
-          <p className="font-display text-sm text-foreground/90 max-w-sm leading-relaxed italic">
-            "Desenvolvemos soluções. Protegemos operações. Impulsionamos resultados."
+          <p className="max-w-sm font-display text-sm leading-relaxed text-foreground/85">
+            Desenvolvemos soluções. Protegemos operações.
           </p>
         </div>
 
-        <div>
-          <h4 className="font-display font-semibold mb-4 text-sm">Navegação</h4>
+        <nav aria-labelledby="rodape-navegacao">
+          <h2 id="rodape-navegacao" className="mb-4 text-sm font-semibold">
+            Navegação
+          </h2>
           <ul className="space-y-2.5">
-            {[
-              { l: "Início", id: "inicio" },
-              { l: "Serviços", id: "servicos" },
-              { l: "Soluções", id: "solucoes" },
-              { l: "Sobre", id: "sobre" },
-              { l: "Contato", id: "contato" },
-            ].map((i) => (
+            {NAV_LINKS.map((i) => (
               <li key={i.id}>
-                <button
-                  onClick={() => document.getElementById(i.id)?.scrollIntoView({ behavior: "smooth" })}
-                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                >
-                  {i.l}
-                </button>
+                <a href={`#${i.id}`} className={linkClass}>
+                  {i.label}
+                </a>
               </li>
             ))}
           </ul>
-        </div>
+        </nav>
 
         <div>
-          <h4 className="font-display font-semibold mb-4 text-sm">Contato</h4>
+          <h2 className="mb-4 text-sm font-semibold">Contato</h2>
           <ul className="space-y-3">
-            <li>
-              <a href="https://wa.me/5521920086201" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-sm text-muted-foreground hover:text-primary transition-colors">
-                <MessageCircle className="w-4 h-4" /> (21) 92008-6201
-              </a>
-            </li>
-            <li>
-              <a href="mailto:cyberpatronix@gmail.com" className="flex items-center gap-2.5 text-sm text-muted-foreground hover:text-primary transition-colors break-all">
-                <Mail className="w-4 h-4 shrink-0" /> cyberpatronix@gmail.com
-              </a>
-            </li>
-            <li>
-              <a href="https://instagram.com/cyberpatronix" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-sm text-muted-foreground hover:text-primary transition-colors">
-                <Instagram className="w-4 h-4" /> @cyberpatronix
-              </a>
-            </li>
-            <li>
-              <a href="https://cyberpatronix.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-sm text-muted-foreground hover:text-primary transition-colors">
-                <Globe className="w-4 h-4" /> cyberpatronix.com
+            {contacts.map((c) => (
+              <li key={c.href}>
+                <a
+                  href={c.href}
+                  {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className={`flex items-center gap-2.5 break-all ${linkClass}`}
+                >
+                  <c.icon className="h-4 w-4 shrink-0" aria-hidden="true" /> {c.label}
+                </a>
+              </li>
+            ))}
+            <li className="pt-2">
+              <a
+                href={PATRONIX_ONE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm text-champagne transition-colors hover:text-ivory"
+              >
+                Patronix One <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="sr-only">(abre em uma nova aba)</span>
               </a>
             </li>
           </ul>
@@ -71,13 +82,9 @@ const FooterSection = () => (
       </div>
 
       <div className="section-divider mb-6" />
-      <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-        <p className="text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Patronix. Todos os direitos reservados.
-        </p>
-        <p className="text-xs text-muted-foreground">
-          Tecnologia • Segurança • Inovação
-        </p>
+      <div className="flex flex-col items-center justify-between gap-3 text-center md:flex-row md:text-left">
+        <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} Patronix. Todos os direitos reservados.</p>
+        <p className="text-xs text-muted-foreground">Desenvolvimento · Cibersegurança · Automação</p>
       </div>
     </div>
   </footer>

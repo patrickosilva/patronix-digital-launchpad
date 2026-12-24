@@ -1,77 +1,65 @@
 import { motion } from "framer-motion";
 import { Code2, Globe, LayoutGrid, Workflow, ShieldCheck, Bug, FileSearch, Lock } from "lucide-react";
+import { reveal } from "@/lib/motion";
 
 const pillars = [
   {
     label: "Desenvolvimento",
-    title: "Software sob medida para a sua operação",
-    desc: "Construímos sistemas, sites e aplicações pensados para resolver problemas reais do seu negócio.",
+    title: "Software feito a partir do seu processo",
+    desc: "Primeiro entendemos como a sua empresa trabalha. Depois definimos o que precisa ser construído, sem obrigar a operação a se adaptar a uma ferramenta genérica.",
     items: [
-      { icon: Code2, title: "Sistemas Sob Medida", desc: "Plataformas internas e ERPs desenvolvidos para o seu fluxo." },
-      { icon: Globe, title: "Sites Profissionais", desc: "Presença digital moderna, rápida e otimizada para conversão." },
-      { icon: LayoutGrid, title: "Aplicações Web", desc: "SaaS, painéis e portais escaláveis com tecnologia atual." },
-      { icon: Workflow, title: "Automação de Processos", desc: "Integrações e fluxos que eliminam tarefas manuais." },
+      { icon: Code2, title: "Sistemas sob medida", desc: "Sistemas de gestão, ferramentas internas e controles operacionais desenhados para o fluxo da empresa." },
+      { icon: Globe, title: "Sites profissionais", desc: "Sites institucionais rápidos, responsivos e fáceis de manter, alinhados à identidade da marca." },
+      { icon: LayoutGrid, title: "Aplicações web", desc: "Portais de clientes, painéis administrativos e plataformas acessadas direto pelo navegador." },
+      { icon: Workflow, title: "Automação de processos", desc: "Integração entre sistemas e rotinas automatizadas para reduzir retrabalho e tarefas manuais." },
     ],
   },
   {
     label: "Cibersegurança",
-    title: "Proteção digital contínua para a sua empresa",
-    desc: "Identificamos vulnerabilidades, reduzimos riscos e fortalecemos a segurança da sua operação.",
+    title: "Segurança avaliada com método",
+    desc: "Analisamos sistemas, aplicações e redes para encontrar falhas, explicar o risco de cada uma e orientar a correção.",
     items: [
-      { icon: Bug, title: "Pentest", desc: "Testes de intrusão controlados para encontrar falhas antes dos atacantes." },
-      { icon: FileSearch, title: "Análise de Vulnerabilidades", desc: "Diagnóstico técnico de sistemas, redes e aplicações." },
-      { icon: ShieldCheck, title: "Consultoria em Segurança", desc: "Orientação estratégica para elevar a maturidade em segurança." },
-      { icon: Lock, title: "Proteção Digital", desc: "Hardening, monitoramento e boas práticas aplicadas continuamente." },
+      { icon: Bug, title: "Pentest", desc: "Testes de intrusão autorizados, que simulam ataques reais para revelar falhas exploráveis." },
+      { icon: FileSearch, title: "Análise de vulnerabilidades", desc: "Diagnóstico técnico de aplicações, sistemas e redes para identificar pontos fracos e priorizar correções." },
+      { icon: ShieldCheck, title: "Consultoria em segurança", desc: "Apoio para definir prioridades, políticas de acesso e práticas adequadas ao porte da empresa." },
+      { icon: Lock, title: "Proteção digital", desc: "Hardening de servidores e aplicações, revisão de acessos e configuração segura do ambiente." },
     ],
   },
 ];
 
 const BenefitsSection = () => (
-  <section id="servicos" className="relative py-28">
-    <div className="container mx-auto px-6">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="max-w-2xl mb-16"
-      >
-        <p className="text-sm font-medium text-primary mb-3 tracking-wider uppercase">Nossos Serviços</p>
-        <h2 className="font-display text-3xl sm:text-5xl font-bold mb-5">
-          Dois pilares. <span className="purple-text">Uma única missão</span>: crescer com segurança.
+  <section id="servicos" className="relative py-24 lg:py-28">
+    <div className="container mx-auto px-5 sm:px-6">
+      <motion.div {...reveal()} className="mb-14 max-w-2xl">
+        <p className="eyebrow">Serviços</p>
+        <h2 className="section-title mb-5">
+          Desenvolvimento e cibersegurança <span className="purple-text">no mesmo time</span>.
         </h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
-          Unimos desenvolvimento de software e cibersegurança para entregar soluções modernas, eficientes
-          e protegidas desde a origem.
+        <p className="section-lead">
+          Atuamos em duas frentes complementares: construímos o software de que a sua empresa precisa e avaliamos a
+          segurança dos sistemas que ela já usa.
         </p>
       </motion.div>
 
-      <div className="grid lg:grid-cols-2 gap-6">
+      <div className="grid gap-6 lg:grid-cols-2">
         {pillars.map((pillar, pi) => (
-          <motion.div
-            key={pillar.label}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: pi * 0.1 }}
-            className="premium-border rounded-2xl p-8"
-          >
-            <p className="text-xs font-semibold text-primary mb-3 tracking-wider uppercase">{pillar.label}</p>
-            <h3 className="font-display text-2xl font-bold mb-3">{pillar.title}</h3>
-            <p className="text-sm text-muted-foreground mb-8 leading-relaxed">{pillar.desc}</p>
+          <motion.article key={pillar.label} {...reveal(pi * 0.08)} className="premium-border rounded-2xl p-6 sm:p-8">
+            <p className="eyebrow !mb-3">{pillar.label}</p>
+            <h3 className="mb-3 text-2xl font-bold">{pillar.title}</h3>
+            <p className="mb-8 text-[0.9375rem] leading-relaxed text-muted-foreground">{pillar.desc}</p>
 
-            <div className="grid sm:grid-cols-2 gap-4">
+            <ul className="grid gap-4 sm:grid-cols-2">
               {pillar.items.map((s) => (
-                <div key={s.title} className="glass-card-hover p-5 group">
-                  <div className="w-10 h-10 rounded-lg bg-primary/15 flex items-center justify-center mb-4 group-hover:bg-primary/25 transition-colors">
-                    <s.icon className="w-5 h-5 text-primary" />
+                <li key={s.title} className="glass-card-hover p-5">
+                  <div className="icon-tile mb-4">
+                    <s.icon className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <h4 className="font-display text-base font-semibold mb-1.5">{s.title}</h4>
-                  <p className="text-xs text-muted-foreground leading-relaxed">{s.desc}</p>
-                </div>
+                  <h4 className="mb-1.5 text-base font-semibold">{s.title}</h4>
+                  <p className="text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
+                </li>
               ))}
-            </div>
-          </motion.div>
+            </ul>
+          </motion.article>
         ))}
       </div>
     </div>
